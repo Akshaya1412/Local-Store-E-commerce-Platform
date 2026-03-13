@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Local Store | Product</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <a class="brand" href="/">Local Store</a>
+        <nav class="nav">
+          <a class="nav__link" href="/">Shop</a>
+          <a class="nav__link" href="/cart.html">Cart <span id="cartCount" class="badge">0</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="panel">
+        <div class="panel__header">
+          <div>
+            <div class="muted small"><a href="/" class="muted">Shop</a> / <span id="pdCrumb">Product</span></div>
+            <h1 id="pdName" style="margin: 8px 0 0">Loading...</h1>
+          </div>
+          <a href="/cart.html" class="btn btn--primary">Go to cart</a>
+        </div>
+
+        <div id="pdBody" class="productPage">
+          <!-- filled by script.js -->
+        </div>
+        <div id="pdError" class="empty hidden"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span class="muted">© Local Store</span>
+      </div>
+    </footer>
+
+    <div id="toastWrap" class="toastWrap"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
+

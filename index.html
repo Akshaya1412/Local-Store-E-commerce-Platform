@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Local Store | Shop</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <a class="brand" href="/">Local Store</a>
+        <nav class="nav">
+          <a class="nav__link" href="/">Shop</a>
+          <a class="nav__link" href="/cart.html">Cart <span id="cartCount" class="badge">0</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div>
+          <h1>Shop local. Delivered fast.</h1>
+          <p>Browse products, add to cart, and checkout in minutes.</p>
+        </div>
+        <div class="hero__card">
+          <h3>Track your order</h3>
+          <div class="row">
+            <input id="trackInput" class="input" placeholder="Order number (e.g. LS-20260313-ABC123)" />
+            <button id="trackBtn" class="btn btn--primary">Track</button>
+          </div>
+          <div id="trackResult" class="muted small"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__header">
+          <h2>Products</h2>
+          <div class="filters">
+            <input id="searchInput" class="input" placeholder="Search products..." />
+            <select id="categorySelect" class="input">
+              <option value="">All categories</option>
+            </select>
+            <select id="sortSelect" class="input">
+              <option value="name_asc">Name (A-Z)</option>
+              <option value="name_desc">Name (Z-A)</option>
+              <option value="price_asc">Price (Low → High)</option>
+              <option value="price_desc">Price (High → Low)</option>
+            </select>
+            <button id="applyFiltersBtn" class="btn">Apply</button>
+            <button id="resetFiltersBtn" class="btn btn--ghost">Reset</button>
+          </div>
+          <div class="filters">
+            <div class="row">
+              <label class="label">Min</label>
+              <input id="minPriceInput" class="input input--sm" type="number" min="0" step="0.01" />
+            </div>
+            <div class="row">
+              <label class="label">Max</label>
+              <input id="maxPriceInput" class="input input--sm" type="number" min="0" step="0.01" />
+            </div>
+            <label class="row">
+              <input id="inStockOnly" type="checkbox" />
+              <span class="label">In stock only</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="productsGrid" class="grid"></div>
+        <div id="productsEmpty" class="empty hidden">
+          <p>No products found. Try changing filters.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Customer Support</h2>
+        <p class="muted">Have a question? Send us a message and we’ll get back to you.</p>
+        <form id="supportForm" class="form">
+          <div class="form__row">
+            <input name="name" class="input" placeholder="Your name" required />
+            <input name="email" class="input" placeholder="Email" type="email" required />
+          </div>
+          <input name="subject" class="input" placeholder="Subject" required />
+          <textarea name="message" class="input" placeholder="Message" rows="4" required></textarea>
+          <div class="row">
+            <button class="btn btn--primary" type="submit">Send</button>
+            <span id="supportStatus" class="muted small"></span>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span class="muted">© Local Store</span>
+      </div>
+    </footer>
+
+    <div id="toastWrap" class="toastWrap"></div>
+
+    <div id="productModalOverlay" class="modalOverlay" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-label="Product details">
+        <div class="modal__header">
+          <div>
+            <div id="modalTitle" style="font-weight: 900; font-size: 20px"></div>
+            <div id="modalMeta" class="muted small"></div>
+          </div>
+          <button id="modalCloseBtn" class="btn btn--ghost" type="button">Close</button>
+        </div>
+        <div class="modal__body">
+          <div>
+            <img id="modalImg" class="modal__img" alt="" />
+            <div class="row" style="margin-top: 10px; justify-content: space-between">
+              <span id="modalStock" class="pill"></span>
+              <span id="modalPrice" class="price"></span>
+            </div>
+          </div>
+          <div>
+            <div id="modalDesc" class="muted"></div>
+            <div class="row" style="margin-top: 12px; gap: 10px; flex-wrap: wrap">
+              <button id="modalAddBtn" class="btn btn--primary" type="button">Add to cart</button>
+              <input id="modalQty" class="input input--sm" type="number" min="1" step="1" value="1" />
+              <span id="modalRating" class="pill"></span>
+            </div>
+
+            <div style="margin-top: 16px; font-weight: 800">Reviews</div>
+            <div id="modalReviews" style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px"></div>
+
+            <form id="modalReviewForm" class="form" style="margin-top: 12px">
+              <div class="form__row">
+                <input name="name" class="input" placeholder="Your name" required />
+                <select name="rating" class="input" required>
+                  <option value="">Rating</option>
+                  <option value="5">5</option>
+                  <option value="4">4</option>
+                  <option value="3">3</option>
+                  <option value="2">2</option>
+                  <option value="1">1</option>
+                </select>
+              </div>
+              <textarea name="comment" class="input" rows="3" placeholder="Write a review..." required></textarea>
+              <div class="row">
+                <button class="btn btn--primary" type="submit">Submit review</button>
+                <span id="modalReviewStatus" class="muted small"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
+
